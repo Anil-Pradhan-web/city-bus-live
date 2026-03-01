@@ -1,0 +1,63 @@
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+
+/* Enable GPU acceleration intelligently */
+.navbar,
+.bus-details-panel,
+.mapboxgl-marker {
+    will-change: transform;
+}
+
+/* Optimize scroll performance */
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* Prevent layout shifts */
+img,
+svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Optimize font rendering */
+body,
+input,
+textarea,
+button {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduce repaints during scroll for main containers */
+.routes-page,
+.schedules-page {
+    /* safely contain paint to avoid full page repaints */
+    contain: paint;
+}
+
+/* Dashboard must NOT have containment or transform to allow fixed children */
+.dashboard {
+    contain: none;
+}
+
+/* Optimize animations */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Optimize specific animation classes */
+.fade-in,
+.slide-in,
+.slide-up {
+    will-change: opacity, transform;
+}
