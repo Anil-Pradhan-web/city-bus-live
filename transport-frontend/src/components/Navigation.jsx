@@ -184,6 +184,11 @@ function Navigation() {
               🚀 Plan Trip
             </Link>
           </li>
+          <li className="nav-item">
+            <Link to="/contact" className="nav-link" onClick={closeMenu}>
+              💬 Feedback
+            </Link>
+          </li>
           {localStorage.getItem("accessToken") && (
             <li className="nav-item">
               <button className="nav-link logout-btn" onClick={() => {
